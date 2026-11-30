@@ -10,9 +10,9 @@ def c(t,v):
  if P<.15:return'no_change',None
  f=next((i for i in range(len(w))if min(w[i:i+6])>=.15),next(i for i in range(len(w))if w[i]>=.15))
  e=next((A[i]for i in range(f,N)if d[i]>=.8*w[-1]),A[-1]);h='spike'if w[-1]<.5*P else'step'if(e-A[f])/(A[-1]-A[f])<.25 else'rise'
- W=.3 if h=='rise' else.15
- J=next((i for i in range(f,N)if d[i]>=W),f)
- while J>0 and d[J-1]>W:J-=1
+ T=.3 if h=='rise' else.15
+ J=next((i for i in range(f,N)if d[i]>=T),f)
+ while J>0 and d[J-1]>T:J-=1
  o=(A[J-1]+A[J])/2 if J>0 else A[0]
  if N-J<7 or A[-1]-A[J]<14:return'insufficient_data',None
  return('spike_recovery'if h=='spike' else'step_stable'if h=='step' else'sustained_rise'),o
